@@ -1,0 +1,633 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+
+// Complete translation resources for all pages
+const resources = {
+  en: {
+    translation: {
+      // Navigation & Common
+      home: "Home",
+      chat: "Chat",
+      diagnosis: "Diagnosis", 
+      community: "Community",
+      experts: "Experts",
+      profile: "Profile",
+      loading: "Loading...",
+      save: "Save",
+      cancel: "Cancel",
+      submit: "Submit",
+      search: "Search",
+      filter: "Filter",
+      back: "Back",
+      next: "Next",
+      previous: "Previous",
+      
+      // Header & Auth
+      signIn: "Sign In",
+      signOut: "Sign Out",
+      register: "Register",
+      welcome: "Welcome",
+      logout: "Logout",
+      
+      // Home Page
+      appTitle: "AgriSaarthi",
+      appSubtitle: "Your AI-Powered Agricultural Assistant",
+      availableIn: "Available in",
+      welcomeMessage: "Get instant agricultural advice, diagnose plant diseases, connect with experts, and join our farming community - all in your preferred language.",
+      getStarted: "Get Started",
+      learnMore: "Learn More",
+      
+      // Features
+      voiceAssistant: "Voice Assistant",
+      voiceAssistantDesc: "Ask questions in your native language",
+      plantDiagnosis: "Plant Diagnosis",
+      plantDiagnosisDesc: "Upload crop images for AI-powered disease detection",
+      communityTitle: "Farmer Community",
+      communityDesc: "Connect with fellow farmers worldwide",
+      expertHelp: "Expert Consultation",
+      expertHelpDesc: "Get advice from certified agricultural experts",
+      
+      // Authentication
+      loginTitle: "Welcome Back",
+      loginSubtitle: "Sign in to your AgriSaarthi account",
+      registerTitle: "Join AgriSaarthi",
+      registerSubtitle: "Create your account to get started",
+      email: "Email Address",
+      password: "Password",
+      confirmPassword: "Confirm Password",
+      fullName: "Full Name",
+      phoneNumber: "Phone Number",
+      location: "Location",
+      preferredLanguage: "Preferred Language",
+      createAccount: "Create Account",
+      alreadyHaveAccount: "Already have an account?",
+      dontHaveAccount: "Don't have an account?",
+      signInHere: "Sign in here",
+      signUpHere: "Sign up here",
+      
+      // Chat Interface
+      chatTitle: "AI Agricultural Assistant",
+      chatSubtitle: "Ask me anything about farming, crops, diseases, and more!",
+      typeMessage: "Type your message in",
+      chatWelcome: "Hello! I'm AgriSaarthi, your AI agricultural assistant. How can I help you with your farming needs today?",
+      thinking: "AgriSaarthi is thinking...",
+      speakResponse: "Speak Response",
+      
+      // Plant Diagnosis
+      diagnosisTitle: "AI Plant Disease Diagnosis",
+      diagnosisSubtitle: "Upload a photo of your plant for instant AI-powered disease detection",
+      uploadImage: "Upload Image",
+      takePhoto: "Take Photo",
+      analyzeImage: "Analyze Image",
+      diagnosisResult: "Diagnosis Result",
+      confidence: "Confidence",
+      treatment: "Treatment",
+      prevention: "Prevention",
+      severity: "Severity",
+      plantIdentified: "Plant Identified",
+      plantName: "Plant Name",
+      commonNames: "Common Names",
+      identificationConfidence: "Identification Confidence",
+      diseaseDetected: "Disease Detected",
+      treatmentRecommendations: "Treatment Recommendations",
+      preventionTips: "Prevention Tips",
+      similarImages: "Similar Images",
+      dropImageHere: "Drop your plant image here or click to browse",
+      supportedFormats: "Supports JPG, PNG, WEBP (max 10MB)",
+      selectImage: "Select Image",
+      clearImage: "Clear Image",
+      analyzing: "Analyzing...",
+      diagnosePlant: "Diagnose Plant",
+      diagnosisError: "Failed to analyze image. Please try again.",
+      
+      // Community
+      communityPosts: "Community Posts",
+      createPost: "Create Post",
+      postTitle: "Post Title",
+      postContent: "Post Content",
+      cropType: "Crop Type",
+      region: "Region",
+      likes: "Likes",
+      comments: "Comments",
+      reply: "Reply",
+      uploadPhoto: "Upload Photo",
+      shareExperience: "Share your farming experience...",
+      allRegions: "All Regions",
+      allCrops: "All Crops",
+      newPost: "New Post",
+      
+      // Experts
+      expertsList: "Agricultural Experts",
+      findExperts: "Find Experts",
+      specialization: "Specialization",
+      experience: "Experience",
+      rating: "Rating",
+      available: "Available",
+      busy: "Busy",
+      contactExpert: "Contact Expert",
+      bookConsultation: "Book Consultation",
+      yearsExperience: "years experience",
+      languages: "Languages",
+      consultationFee: "Consultation Fee",
+      qualifications: "Qualifications",
+      connectWithExperts: "Connect with certified agricultural experts for personalized consultation",
+      myConsultations: "My Consultations",
+      date: "Date",
+      time: "Time",
+      type: "Type",
+      description: "Description",
+      consultationType: "Consultation Type",
+      phoneCall: "Phone Call",
+      videoCall: "Video Call",
+      selectTime: "Select time",
+      describeYourIssue: "Describe your agricultural issue...",
+      bookNow: "Book Now",
+      consultationBooked: "Consultation booked successfully!",
+      bookingError: "Error booking consultation. Please try again.",
+      call: "Call",
+      
+      // Profile
+      myProfile: "My Profile",
+      editProfile: "Edit Profile",
+      personalInfo: "Personal Information",
+      accountSettings: "Account Settings",
+      chatHistory: "Chat History",
+      myPosts: "My Posts",
+      
+      // Location
+      detectLocation: "Detect My Location",
+      locationDetected: "Location detected",
+      locationError: "Unable to detect location",
+      currentLocation: "Current Location",
+      
+      // Quick Tips
+      quickTips: "Quick Farming Tips",
+      soilHealth: "Soil Health",
+      soilHealthTip: "Test soil pH regularly and add organic matter to improve fertility.",
+      waterManagement: "Water Management", 
+      waterManagementTip: "Use drip irrigation to conserve water and improve crop yield.",
+      pestControl: "Pest Control",
+      pestControlTip: "Monitor crops regularly and use integrated pest management.",
+      
+      // Error Messages
+      errorOccurred: "An error occurred",
+      tryAgain: "Please try again",
+      networkError: "Network connection error",
+      authRequired: "Authentication required",
+      
+      // Success Messages
+      profileUpdated: "Profile updated successfully",
+      postCreated: "Post created successfully",
+      messageSent: "Message sent successfully",
+      
+      // Dynamic Tips
+      smartFarmingTips: "Smart Farming Tips",
+      locationBasedTips: "Location-based tips for",
+      updated: "Updated",
+      refresh: "Refresh tips",
+      urgent: "Urgent",
+      important: "Important",
+      general: "General",
+      noTipsAvailable: "No specific tips available. Enable location for personalized advice.",
+      tipsDisclaimer: "Tips are based on current weather, season, and location. Always consult local agricultural experts for specific advice.",
+      
+      // Footer
+      aboutUs: "About Us",
+      contactUs: "Contact Us",
+      privacyPolicy: "Privacy Policy",
+      termsOfService: "Terms of Service",
+      helpCenter: "Help Center",
+      faq: "FAQ",
+      support: "Support",
+      quickLinks: "Quick Links",
+      madeWithLove: "Made with love for farmers worldwide",
+      allRightsReserved: "All rights reserved",
+      availableLanguages: "Available in 15+ languages"
+    }
+  },
+  hi: {
+    translation: {
+      // Navigation & Common
+      home: "होम",
+      chat: "चैट",
+      diagnosis: "निदान",
+      community: "समुदाय", 
+      experts: "विशेषज्ञ",
+      profile: "प्रोफ़ाइल",
+      loading: "लोड हो रहा है...",
+      save: "सेव करें",
+      cancel: "रद्द करें",
+      submit: "जमा करें",
+      search: "खोजें",
+      filter: "फ़िल्टर",
+      back: "वापस",
+      next: "अगला",
+      previous: "पिछला",
+      
+      // Header & Auth
+      signIn: "साइन इन",
+      signOut: "साइन आउट",
+      register: "रजिस्टर",
+      welcome: "स्वागत है",
+      logout: "लॉगआउट",
+      
+      // Home Page
+      appTitle: "एग्रीसाथी",
+      appSubtitle: "आपका AI-संचालित कृषि सहायक",
+      availableIn: "उपलब्ध है",
+      welcomeMessage: "तुरंत कृषि सलाह प्राप्त करें, पौधों की बीमारियों का निदान करें, विशेषज्ञों से जुड़ें, और हमारे किसान समुदाय में शामिल हों - सब कुछ आपकी पसंदीदा भाषा में।",
+      getStarted: "शुरू करें",
+      learnMore: "और जानें",
+      
+      // Features
+      voiceAssistant: "वॉयस असिस्टेंट",
+      voiceAssistantDesc: "अपनी मातृभाषा में प्रश्न पूछें",
+      plantDiagnosis: "पौधे का निदान",
+      plantDiagnosisDesc: "AI-संचालित बीमारी की पहचान के लिए फसल की तस्वीरें अपलोड करें",
+      communityTitle: "किसान समुदाय",
+      communityDesc: "दुनिया भर के किसानों से जुड़ें",
+      expertHelp: "विशेषज्ञ परामर्श",
+      expertHelpDesc: "प्रमाणित कृषि विशेषज्ञों से सलाह लें",
+      
+      // Authentication
+      loginTitle: "वापस स्वागत है",
+      loginSubtitle: "अपने एग्रीसाथी खाते में साइन इन करें",
+      registerTitle: "एग्रीसाथी में शामिल हों",
+      registerSubtitle: "शुरू करने के लिए अपना खाता बनाएं",
+      email: "ईमेल पता",
+      password: "पासवर्ड",
+      confirmPassword: "पासवर्ड की पुष्टि करें",
+      fullName: "पूरा नाम",
+      phoneNumber: "फोन नंबर",
+      location: "स्थान",
+      preferredLanguage: "पसंदीदा भाषा",
+      createAccount: "खाता बनाएं",
+      alreadyHaveAccount: "पहले से खाता है?",
+      dontHaveAccount: "खाता नहीं है?",
+      signInHere: "यहाँ साइन इन करें",
+      signUpHere: "यहाँ साइन अप करें",
+      
+      // Chat Interface
+      chatTitle: "AI कृषि सहायक",
+      chatSubtitle: "खेती, फसलों, बीमारियों और अधिक के बारे में मुझसे कुछ भी पूछें!",
+      typeMessage: "में अपना संदेश टाइप करें",
+      chatWelcome: "नमस्ते! मैं एग्रीसाथी हूं, आपका AI कृषि सहायक। आज मैं आपकी खेती की जरूरतों में कैसे मदद कर सकता हूं?",
+      thinking: "एग्रीसाथी सोच रहा है...",
+      speakResponse: "उत्तर बोलें",
+      
+      // Plant Diagnosis
+      diagnosisTitle: "AI पौधे की बीमारी का निदान",
+      diagnosisSubtitle: "तुरंत AI-संचालित बीमारी की पहचान के लिए अपने पौधे की तस्वीर अपलोड करें",
+      uploadImage: "तस्वीर अपलोड करें",
+      takePhoto: "फोटो लें",
+      analyzeImage: "तस्वीर का विश्लेषण करें",
+      diagnosisResult: "निदान परिणाम",
+      confidence: "विश्वास",
+      treatment: "उपचार",
+      prevention: "रोकथाम",
+      severity: "गंभीरता",
+      plantIdentified: "पौधे की पहचान",
+      plantName: "पौधे का नाम",
+      commonNames: "सामान्य नाम",
+      identificationConfidence: "पहचान विश्वास",
+      diseaseDetected: "बीमारी का पता चला",
+      treatmentRecommendations: "उपचार सिफारिशें",
+      preventionTips: "रोकथाम सुझाव",
+      similarImages: "समान तस्वीरें",
+      dropImageHere: "अपने पौधे की तस्वीर यहाँ छोड़ें या ब्राउज़ करने के लिए क्लिक करें",
+      supportedFormats: "JPG, PNG, WEBP समर्थित (अधिकतम 10MB)",
+      selectImage: "तस्वीर चुनें",
+      clearImage: "तस्वीर साफ़ करें",
+      analyzing: "विश्लेषण कर रहे हैं...",
+      diagnosePlant: "पौधे का निदान करें",
+      diagnosisError: "तस्वीर का विश्लेषण करने में विफल। कृपया पुनः प्रयास करें।",
+      
+      // Community
+      communityPosts: "समुदायिक पोस्ट",
+      createPost: "पोस्ट बनाएं",
+      postTitle: "पोस्ट शीर्षक",
+      postContent: "पोस्ट सामग्री",
+      cropType: "फसल का प्रकार",
+      region: "क्षेत्र",
+      likes: "पसंद",
+      comments: "टिप्पणियां",
+      reply: "जवाब",
+      uploadPhoto: "फोटो अपलोड करें",
+      shareExperience: "अपना खेती का अनुभव साझा करें...",
+      allRegions: "सभी क्षेत्र",
+      allCrops: "सभी फसलें",
+      newPost: "नई पोस्ट",
+      
+      // Experts
+      expertsList: "कृषि विशेषज्ञ",
+      findExperts: "विशेषज्ञ खोजें",
+      specialization: "विशेषज्ञता",
+      experience: "अनुभव",
+      rating: "रेटिंग",
+      available: "उपलब्ध",
+      busy: "व्यस्त",
+      contactExpert: "विशेषज्ञ से संपर्क करें",
+      bookConsultation: "परामर्श बुक करें",
+      yearsExperience: "साल का अनुभव",
+      languages: "भाषाएं",
+      consultationFee: "परामर्श शुल्क",
+      qualifications: "योग्यताएं",
+      connectWithExperts: "व्यक्तिगत परामर्श के लिए प्रमाणित कृषि विशेषज्ञों से जुड़ें",
+      myConsultations: "मेरे परामर्श",
+      date: "तारीख",
+      time: "समय",
+      type: "प्रकार",
+      description: "विवरण",
+      consultationType: "परामर्श प्रकार",
+      phoneCall: "फोन कॉल",
+      videoCall: "वीडियो कॉल",
+      selectTime: "समय चुनें",
+      describeYourIssue: "अपनी कृषि समस्या का वर्णन करें...",
+      bookNow: "अभी बुक करें",
+      consultationBooked: "परामर्श सफलतापूर्वक बुक हुआ!",
+      bookingError: "परामर्श बुक करने में त्रुटि। कृपया पुनः प्रयास करें।",
+      call: "कॉल करें",
+      
+      // Profile
+      myProfile: "मेरी प्रोफ़ाइल",
+      editProfile: "प्रोफ़ाइल संपादित करें",
+      personalInfo: "व्यक्तिगत जानकारी",
+      accountSettings: "खाता सेटिंग्स",
+      chatHistory: "चैट इतिहास",
+      myPosts: "मेरी पोस्ट",
+      
+      // Location
+      detectLocation: "मेरा स्थान खोजें",
+      locationDetected: "स्थान का पता लगाया गया",
+      locationError: "स्थान का पता लगाने में असमर्थ",
+      currentLocation: "वर्तमान स्थान",
+      
+      // Quick Tips
+      quickTips: "त्वरित खेती सुझाव",
+      soilHealth: "मिट्टी का स्वास्थ्य",
+      soilHealthTip: "नियमित रूप से मिट्टी का pH परीक्षण करें और उर्वरता बढ़ाने के लिए जैविक पदार्थ जोड़ें।",
+      waterManagement: "जल प्रबंधन",
+      waterManagementTip: "पानी का संरक्षण करने और फसल की उपज बढ़ाने के लिए ड्रिप सिंचाई का उपयोग करें।",
+      pestControl: "कीट नियंत्रण",
+      pestControlTip: "नियमित रूप से फसलों की निगरानी करें और एकीकृत कीट प्रबंधन का उपयोग करें।",
+      
+      // Error Messages
+      errorOccurred: "एक त्रुटि हुई",
+      tryAgain: "कृपया पुनः प्रयास करें",
+      networkError: "नेटवर्क कनेक्शन त्रुटि",
+      authRequired: "प्रमाणीकरण आवश्यक",
+      
+      // Success Messages
+      profileUpdated: "प्रोफ़ाइल सफलतापूर्वक अपडेट हुई",
+      postCreated: "पोस्ट सफलतापूर्वक बनाई गई",
+      messageSent: "संदेश सफलतापूर्वक भेजा गया",
+      
+      // Dynamic Tips
+      smartFarmingTips: "स्मार्ट खेती सुझाव",
+      locationBasedTips: "के लिए स्थान-आधारित सुझाव",
+      updated: "अपडेट किया गया",
+      refresh: "सुझाव रीफ्रेश करें",
+      urgent: "तत्काल",
+      important: "महत्वपूर्ण",
+      general: "सामान्य",
+      noTipsAvailable: "कोई विशिष्ट सुझाव उपलब्ध नहीं। व्यक्तिगत सलाह के लिए स्थान सक्षम करें।",
+      tipsDisclaimer: "सुझाव वर्तमान मौसम, सीजन और स्थान पर आधारित हैं। विशिष्ट सलाह के लिए हमेशा स्थानीय कृषि विशेषज्ञों से सलाह लें।",
+      
+      // Footer
+      aboutUs: "हमारे बारे में",
+      contactUs: "संपर्क करें",
+      privacyPolicy: "गोपनीयता नीति",
+      termsOfService: "सेवा की शर्तें",
+      helpCenter: "सहायता केंद्र",
+      faq: "अक्सर पूछे जाने वाले प्रश्न",
+      support: "सहायता",
+      quickLinks: "त्वरित लिंक",
+      madeWithLove: "दुनिया भर के किसानों के लिए प्रेम से बनाया गया",
+      allRightsReserved: "सभी अधिकार सुरक्षित",
+      availableLanguages: "15+ भाषाओं में उपलब्ध"
+    }
+  },
+  ta: {
+    translation: {
+      // Navigation & Common
+      home: "முகப்பு",
+      chat: "அரட்டை",
+      diagnosis: "நோய் கண்டறிதல்",
+      community: "சமூகம்",
+      experts: "நிபுணர்கள்",
+      profile: "சுயவிவரம்",
+      loading: "ஏற்றுகிறது...",
+      save: "சேமி",
+      cancel: "ரத்து செய்",
+      submit: "சமர்பிக்க",
+      search: "தேடு",
+      filter: "வடிகட்டி",
+      back: "பின்",
+      next: "அடுத்து",
+      previous: "முந்தைய",
+      
+      // Header & Auth
+      signIn: "உள்நுழை",
+      signOut: "வெளியேறு",
+      register: "பதிவு செய்",
+      welcome: "வரவேற்கிறோம்",
+      logout: "வெளியேறு",
+      
+      // Home Page
+      appTitle: "அக்ரிசாத்தி",
+      appSubtitle: "உங்கள் AI-இயங்கும் விவசாய உதவியாளர்",
+      availableIn: "கிடைக்கிறது",
+      welcomeMessage: "உடனடி விவசாய ஆலோசனை பெறுங்கள், தாவர நோய்களை கண்டறியுங்கள், நிபுணர்களுடன் இணைந்து, எங்கள் விவசாய சமூகத்தில் சேருங்கள் - அனைத்தும் உங்கள் விருப்பமான மொழியில்.",
+      getStarted: "தொடங்குங்கள்",
+      learnMore: "மேலும் அறிய",
+      
+      // Features
+      voiceAssistant: "குரல் உதவியாளர்",
+      voiceAssistantDesc: "உங்கள் தாய்மொழியில் கேள்விகள் கேளுங்கள்",
+      plantDiagnosis: "தாவர நோய் கண்டறிதல்",
+      plantDiagnosisDesc: "AI-இயங்கும் நோய் கண்டறிதலுக்காக பயிர் படங்களை பதிவேற்றுங்கள்",
+      communityTitle: "விவசாயி சமூகம்",
+      communityDesc: "உலகம் முழுவதும் உள்ள விவசாயிகளுடன் இணைந்து கொள்ளுங்கள்",
+      expertHelp: "நிபுணர் ஆலோசனை",
+      expertHelpDesc: "சான்றளிக்கப்பட்ட விவசாய நிபுணர்களிடமிருந்து ஆலோசனை பெறுங்கள்",
+      
+      // Authentication
+      loginTitle: "மீண்டும் வரவேற்கிறோம்",
+      loginSubtitle: "உங்கள் அக்ரிசாத்தி கணக்கில் உள்நுழையுங்கள்",
+      registerTitle: "அக்ரிசாத்தியில் சேருங்கள்",
+      registerSubtitle: "தொடங்க உங்கள் கணக்கை உருவாக்குங்கள்",
+      email: "மின்னஞ்சல் முகவரி",
+      password: "கடவுச்சொல்",
+      confirmPassword: "கடவுச்சொல்லை உறுதிப்படுத்துங்கள்",
+      fullName: "முழு பெயர்",
+      phoneNumber: "தொலைபேசி எண்",
+      location: "இடம்",
+      preferredLanguage: "விருப்பமான மொழி",
+      createAccount: "கணக்கை உருவாக்கு",
+      alreadyHaveAccount: "ஏற்கனவே கணக்கு உள்ளதா?",
+      dontHaveAccount: "கணக்கு இல்லையா?",
+      signInHere: "இங்கே உள்நுழையுங்கள்",
+      signUpHere: "இங்கே பதிவு செய்யுங்கள்",
+      
+      // Chat Interface
+      chatTitle: "AI விவசாய உதவியாளர்",
+      chatSubtitle: "விவசாயம், பயிர்கள், நோய்கள் மற்றும் பலவற்றைப் பற்றி என்னிடம் எதையும் கேளுங்கள்!",
+      typeMessage: "இல் உங்கள் செய்தியை தட்டச்சு செய்யுங்கள்",
+      chatWelcome: "வணக்கம்! நான் அக்ரிசாத்தி, உங்கள் AI விவசாய உதவியாளர். இன்று உங்கள் விவசாய தேவைகளில் நான் எப்படி உதவ முடியும்?",
+      thinking: "அக்ரிசாத்தி சிந்திக்கிறது...",
+      speakResponse: "பதிலை பேசு",
+      
+      // Plant Diagnosis
+      diagnosisTitle: "AI தாவர நோய் கண்டறிதல்",
+      diagnosisSubtitle: "உடனடி AI-இயங்கும் நோய் கண்டறிதலுக்காக உங்கள் தாவரத்தின் புகைப்படத்தை பதிவேற்றுங்கள்",
+      uploadImage: "படத்தை பதிவேற்று",
+      takePhoto: "புகைப்படம் எடு",
+      analyzeImage: "படத்தை பகுப்பாய்வு செய்",
+      diagnosisResult: "கண்டறிதல் முடிவு",
+      confidence: "நம்பிக்கை",
+      treatment: "சிகிச்சை",
+      prevention: "தடுப்பு",
+      severity: "தீவிரம்",
+      plantIdentified: "தாவரம் அடையாளம் காணப்பட்டது",
+      plantName: "தாவர பெயர்",
+      commonNames: "பொதுவான பெயர்கள்",
+      identificationConfidence: "அடையாள நம்பிக்கை",
+      diseaseDetected: "நோய் கண்டறியப்பட்டது",
+      treatmentRecommendations: "சிகிச்சை பரிந்துரைகள்",
+      preventionTips: "தடுப்பு குறிப்புகள்",
+      similarImages: "ஒத்த படங்கள்",
+      dropImageHere: "உங்கள் தாவரத்தின் படத்தை இங்கே விடுங்கள் அல்லது உலாவ கிளிக் செய்யுங்கள்",
+      supportedFormats: "JPG, PNG, WEBP ஆதரிக்கப்படுகிறது (அதிகபட்சம் 10MB)",
+      selectImage: "படத்தை தேர்ந்தெடு",
+      clearImage: "படத்தை அழி",
+      analyzing: "பகுப்பாய்வு செய்கிறது...",
+      diagnosePlant: "தாவரத்தை கண்டறி",
+      diagnosisError: "படத்தை பகுப்பாய்வு செய்ய முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+      
+      // Community
+      communityPosts: "சமூக இடுகைகள்",
+      createPost: "இடுகை உருவாக்கு",
+      postTitle: "இடுகை தலைப்பு",
+      postContent: "இடுகை உள்ளடக்கம்",
+      cropType: "பயிர் வகை",
+      region: "பகுதி",
+      likes: "விருப்பங்கள்",
+      comments: "கருத்துகள்",
+      reply: "பதில்",
+      uploadPhoto: "புகைப்படம் பதிவேற்று",
+      shareExperience: "உங்கள் விவசாய அனுபவத்தை பகிருங்கள்...",
+      allRegions: "அனைத்து பகுதிகள்",
+      allCrops: "அனைத்து பயிர்கள்",
+      newPost: "புதிய இடுகை",
+      
+      // Experts
+      expertsList: "விவசாய நிபுணர்கள்",
+      findExperts: "நிபுணர்களை கண்டறி",
+      specialization: "நிபுணத்துவம்",
+      experience: "அனுபவம்",
+      rating: "மதிப்பீடு",
+      available: "கிடைக்கிறது",
+      busy: "பிஸி",
+      contactExpert: "நிபுணரை தொடர்பு கொள்ளுங்கள்",
+      bookConsultation: "ஆலோசனை பதிவு செய்",
+      yearsExperience: "ஆண்டுகள் அனுபவம்",
+      languages: "மொழிகள்",
+      consultationFee: "ஆலோசனை கட்டணம்",
+      qualifications: "தகுதிகள்",
+      connectWithExperts: "தனிப்பட்ட ஆலோசனைக்காக சான்றளிக்கப்பட்ட விவசாய நிபுணர்களுடன் இணைந்து கொள்ளுங்கள்",
+      myConsultations: "என் ஆலோசனைகள்",
+      date: "தேதி",
+      time: "நேரம்",
+      type: "வகை",
+      description: "விளக்கம்",
+      consultationType: "ஆலோசனை வகை",
+      phoneCall: "தொலைபேசி அழைப்பு",
+      videoCall: "வீடியோ அழைப்பு",
+      selectTime: "நேரத்தை தேர்ந்தெடு",
+      describeYourIssue: "உங்கள் விவசாய பிரச்சினையை விவரிக்கவும்...",
+      bookNow: "இப்போது பதிவு செய்",
+      consultationBooked: "ஆலோசனை வெற்றிகரமாக பதிவு செய்யப்பட்டது!",
+      bookingError: "ஆலோசனை பதிவு செய்வதில் பிழை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+      call: "அழை",
+      
+      // Profile
+      myProfile: "என் சுயவிவரம்",
+      editProfile: "சுயவிவரத்தை திருத்து",
+      personalInfo: "தனிப்பட்ட தகவல்",
+      accountSettings: "கணக்கு அமைப்புகள்",
+      chatHistory: "அரட்டை வரலாறு",
+      myPosts: "என் இடுகைகள்",
+      
+      // Location
+      detectLocation: "என் இடத்தைக் கண்டறி",
+      locationDetected: "இடம் கண்டறியப்பட்டது",
+      locationError: "இடத்தைக் கண்டறிய முடியவில்லை",
+      currentLocation: "தற்போதைய இடம்",
+      
+      // Quick Tips
+      quickTips: "விரைவு விவசாய குறிப்புகள்",
+      soilHealth: "மண் ஆரோக்கியம்",
+      soilHealthTip: "மண்ணின் pH ஐ தொடர்ந்து சோதித்து, வளத்தை மேம்படுத்த கரிம பொருட்களை சேர்க்கவும்.",
+      waterManagement: "நீர் மேலாண்மை",
+      waterManagementTip: "நீரைப் பாதுகாக்கவும் பயிர் விளைச்சலை மேம்படுத்தவும் சொட்டு நீர்ப்பாசனத்தைப் பயன்படுத்துங்கள்.",
+      pestControl: "பூச்சி கட்டுப்பாடு",
+      pestControlTip: "பயிர்களை தொடர்ந்து கண்காணித்து ஒருங்கிணைந்த பூச்சி மேலாண்மையைப் பயன்படுத்துங்கள்.",
+      
+      // Error Messages
+      errorOccurred: "ஒரு பிழை ஏற்பட்டது",
+      tryAgain: "தயவுசெய்து மீண்டும் முயற்சிக்கவும்",
+      networkError: "நெட்வொர்க் இணைப்பு பிழை",
+      authRequired: "அங்கீகாரம் தேவை",
+      
+      // Success Messages
+      profileUpdated: "சுயவிவரம் வெற்றிகரமாக புதுப்பிக்கப்பட்டது",
+      postCreated: "இடுகை வெற்றிகரமாக உருவாக்கப்பட்டது",
+      messageSent: "செய்தி வெற்றிகரமாக அனுப்பப்பட்டது",
+      
+      // Dynamic Tips
+      smartFarmingTips: "ஸ்மார்ட் விவசாய குறிப்புகள்",
+      locationBasedTips: "க்கான இடம் சார்ந்த குறிப்புகள்",
+      updated: "புதுப்பிக்கப்பட்டது",
+      refresh: "குறிப்புகளை புதுப்பிக்கவும்",
+      urgent: "அவசரம்",
+      important: "முக்கியம்",
+      general: "பொது",
+      noTipsAvailable: "குறிப்பிட்ட குறிப்புகள் எதுவும் கிடைக்கவில்லை. தனிப்பட்ட ஆலோசனைக்கு இடத்தை இயக்கவும்.",
+      tipsDisclaimer: "குறிப்புகள் தற்போதைய வானிலை, பருவம் மற்றும் இடத்தை அடிப்படையாகக் கொண்டவை. குறிப்பிட்ட ஆலோசனைக்கு எப்போதும் உள்ளூர் விவசாய நிபுணர்களை அணுகவும்.",
+      
+      // Footer
+      aboutUs: "எங்களைப் பற்றி",
+      contactUs: "எங்களை தொடர்பு கொள்ளுங்கள்",
+      privacyPolicy: "தனியுரிமை கொள்கை",
+      termsOfService: "சேவை விதிமுறைகள்",
+      helpCenter: "உதவி மையம்",
+      faq: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+      support: "ஆதரவு",
+      quickLinks: "விரைவு இணைப்புகள்",
+      madeWithLove: "உலகம் முழுவதும் உள்ள விவசாயிகளுக்காக அன்புடன் உருவாக்கப்பட்டது",
+      allRightsReserved: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை",
+      availableLanguages: "15+ மொழிகளில் கிடைக்கிறது"
+    }
+  }
+};
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: 'en',
+    debug: false,
+    
+    detection: {
+      order: ['localStorage', 'navigator', 'htmlTag'],
+      caches: ['localStorage'],
+    },
+    
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n;
